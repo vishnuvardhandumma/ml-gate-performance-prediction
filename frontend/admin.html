@@ -408,9 +408,9 @@ function switchTab(tab) {
 async function loadStats() {
   try {
     // Get appropriate data based on current selection
-    let endpoint = `${API}/questions`;
+    let endpoint = `${API}/admin/questions`;
     if (currentMockTest !== null) {
-      endpoint = `${API}/mocktest/${currentMockTest}/questions`;
+      endpoint = `${API}/admin/mocktest/${currentMockTest}/questions`;
     }
 
     const res = await fetch(endpoint, {
@@ -533,7 +533,7 @@ async function addQuestion() {
   }
 
   try {
-    const res = await fetch(`${API}/questions`, {
+    const res = await fetch(`${API}/admin/questions`, {
       method:  'POST',
       headers: {
     'Content-Type': 'application/json',
@@ -559,9 +559,9 @@ async function addQuestion() {
 async function loadQuestions() {
   try {
     // Get appropriate data based on current selection
-    let endpoint = `${API}/questions`;
+    let endpoint = `${API}/admin/questions`;
     if (currentMockTest !== null) {
-      endpoint = `${API}/mocktest/${currentMockTest}/questions`;
+      endpoint = `${API}/admin/mocktest/${currentMockTest}/questions`;
     }
 
     const res = await fetch(endpoint, {
@@ -623,7 +623,7 @@ async function loadQuestions() {
 async function deleteQuestion(id) {
   if (!confirm('Delete this question?')) return;
   try {
-    await fetch(`${API}/questions/${id}`, {
+    await fetch(`${API}/admin/questions/${id}`, {
     method: 'DELETE',
     headers: {
         Authorization: "Bearer " + localStorage.getItem("token")
@@ -653,9 +653,9 @@ function showAlert(id, msg, type) {
 async function openEditModal(questionId) {
   try {
     // Get from current selection (mock test or all)
-    let endpoint = `${API}/questions`;
+    let endpoint = `${API}/admin/questions`;
     if (currentMockTest !== null) {
-      endpoint = `${API}/mocktest/${currentMockTest}/questions`;
+      endpoint = `${API}/admin/mocktest/${currentMockTest}/questions`;
     }
     
     const res = await fetch(endpoint, {
@@ -722,7 +722,7 @@ async function saveEditedQuestion() {
   }
 
   try {
-    const res = await fetch(`${API}/questions/${editingQuestionId}`, {
+    const res = await fetch(`${API}/admin/questions/${editingQuestionId}`, {
       method:  'PUT',
       headers: {
     'Content-Type': 'application/json',
